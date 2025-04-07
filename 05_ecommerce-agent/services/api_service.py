@@ -6,7 +6,7 @@ from config import API_URL
 def send_post_request(product_name, product_details):
     payload = {"product_name": product_name, "product_details": product_details}
     st.write(f"Payload: {payload}")
-    response = requests.post(API_URL, json=payload)
+    response = requests.post(API_URL, json=payload, timeout=60)
 
     while response.status_code != 200:
         sleep(0.1)
